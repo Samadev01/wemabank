@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wema Bank</title>
+
+    <link rel="stylesheet" href="./assets/styles.css" />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+
+    <style>
+      
+      .mobile-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        height: 100vh;
+        background: #fff;
+        z-index: 9999; 
+        padding: 20px;
+        transition: right 0.35s ease-in-out;
+        overflow-y: auto;
+        display: block; 
+      }
+
+      .mobile-menu.active {
+        right: 0;
+      }
+
+      .mobile-menu-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+      }
+
+      .mobile-close {
+        background: purple;
+        color: #fff;
+        border: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        font-size: 20px;
+        cursor: pointer;
+      }
+
+      .mobile-menu a,
+      .mobile-menu summary {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+        font-weight: 600;
+        text-decoration: none;
+        color: #000;
+        border-bottom: 1px solid #eee;
+        cursor: pointer;
+      }
+
+      .mobile-menu summary {
+        list-style: none;
+      }
+
+      .mobile-menu details a {
+        padding-left: 15px;
+        font-weight: 500;
+      }
+
+      
+      .hamburger {
+        background: none;
+        border: none;
+        font-size: 22px;
+        position: relative;
+        z-index: 10000;
+        cursor: pointer;
+      }
+      .hamburger.hidden {
+        display: none;
+      }
+
+      
+      @media (max-width: 991px) {
+        .second-row {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="container top-row">
+        <a href="index.html" class="logo">
+          <img
+            src="assets/images/logo-placeholder.png"
+            alt="Wema Bank Logo"
+            style="width: 100px"
+          />
+        </a>
+
+        <nav class="main-nav">
+          <a href="#">Wema@80</a>
+          <a href="#">Personal</a>
+          <a href="#">Business</a>
+          <a href="#">SME</a>
+          <a href="#">ALAT</a>
+          <a href="#">SARA</a>
+          <a href="#">Blog</a>
+          <a href="#">Alat Xplore</a>
+          <a href="#">Shares</a>
+          <a href="contact.html">Contact Us</a>
+        </nav>
+
+        <a class="btn-login desktop-login" href="#">Online Banking Login</a>
+
+        <div class="mobile-icons">
+          <button class="mobile-login-btn">Login</button>
+
+          <button class="mobile-search">
+            <i class="fa-solid fa-magnifying-glass" style="color: purple"></i>
+          </button>
+
+          <button class="hamburger" id="hamburgerBtn">
+            <i class="fa-solid fa-bars" style="color: purple"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="container second-row">
+        <div class="dropdown">
+          <a href="about.html" class="dropdown-link">About Us</a>
+          <div class="dropdown-menu">
+            <a href="#">Who We Are</a>
+            <a href="#">Our History</a>
+            <a href="#">Leadership</a>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <a href="careers.html" class="dropdown-link">Careers</a>
+          <div class="dropdown-menu">
+            <a href="#">Open Roles</a>
+            <a href="#">Internships</a>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <a href="investors.html" class="dropdown-link">Investors Relations</a>
+          <div class="dropdown-menu">
+            <a href="#">Reports</a>
+            <a href="#">Corporate Governance</a>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <a href="sustainability.html" class="dropdown-link">Sustainability</a>
+          <div class="dropdown-menu">
+            <a href="#">CSR</a>
+            <a href="#">Impact</a>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <a href="resource-center.html" class="dropdown-link"
+            >Resource Center</a
+          >
+          <div class="dropdown-menu">
+            <a href="#">Downloads</a>
+            <a href="#">FAQs</a>
+          </div>
+        </div>
+
+        <button class="second-search">
+          <i
+            class="fa-solid fa-magnifying-glass"
+            style="font-size: 25px; color: purple"
+          ></i>
+        </button>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="mobile-menu-header">
+        <img src="assets/images/logo-placeholder.png" style="width: 100px" />
+        <button class="mobile-close" id="closeMenu">✕</button>
+      </div>
+
+      <a href="#">Wema@80 <i class="fa-solid fa-chevron-right"></i></a>
+      <a href="#">Personal <i class="fa-solid fa-chevron-right"></i></a>
+      <a href="#">Business <i class="fa-solid fa-chevron-right"></i></a>
+      <a href="#">SME <i class="fa-solid fa-chevron-right"></i></a>
+      <a href="#">ALAT <i class="fa-solid fa-chevron-right"></i></a>
+      <a href="#">SARA</a>
+      <a href="#">Blog <i class="fa-solid fa-chevron-right"></i></a>
+      <a href="#">Alat Xplore <i class="fa-solid fa-chevron-right"></i></a>
+      <a href="#">Shares <i class="fa-solid fa-chevron-right"></i></a>
+      <a href="contact.html"
+        >Contact Us <i class="fa-solid fa-chevron-right"></i
+      ></a>
+
+      <details class="mobile-dropdown">
+        <summary>
+          <a href="about.html" class="summary-link">About Us</a>
+        </summary>
+        <a href="#">Who We Are</a>
+        <a href="#">Our History</a>
+      </details>
+
+      <details class="mobile-dropdown">
+        <summary>
+          <a href="careers.html" class="summary-link">Careers</a>
+        </summary>
+        <a href="#">Open Roles</a>
+        <a href="#">Internships</a>
+      </details>
+
+      <details class="mobile-dropdown">
+        <summary>
+          <a href="investors.html" class="summary-link">Investors Relations</a>
+        </summary>
+        <a href="#">Reports</a>
+        <a href="#">Corporate Governance</a>
+      </details>
+
+      <details class="mobile-dropdown">
+        <summary>
+          <a href="sustainability.html" class="summary-link">Sustainability</a>
+        </summary>
+        <a href="#">CSR</a>
+        <a href="#">Environment</a>
+      </details>
+
+      <details class="mobile-dropdown">
+        <summary>
+          <a href="resources.html" class="summary-link">Resource Center</a>
+        </summary>
+        <a href="#">Downloads</a>
+        <a href="#">FAQs</a>
+      </details>
+    </div>
+
+    <section class="about-hero">
+      <div class="container about-hero-wrapper">
+        <div class="about-hero-text">
+          <div class="breadcrumb">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+            <i class="fa-solid fa-chevron-right"></i>
+            <span class="active">About Us</span>
+          </div>
+
+          <span class="about-tag">About Us</span>
+
+          <h1>Our Bank is Building The Future</h1>
+
+          <p>
+            We are committed to building the future of financial services,
+            embracing technological advancements to redefine banking experiences
+            and propel financial evolution forward.
+          </p>
+        </div>
+
+        <div class="about-hero-media">
+          <img
+            src="assets/images/about-illustration.svg"
+            alt="About Wema Bank"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="who-we-are"
+      style="
+        background-image: url('assets/images/app-bck.png');
+        background-size: cover;
+        background-position: center;
+      "
+    >
+      <div class="container who-we-are-content">
+        <span class="who-tag">Who we are</span>
+
+        <h2>
+          Wema Bank is the pioneer of Africa’s first fully digital bank,
+          <span class="highlight">ALAT</span>, and one of Nigeria’s most
+          resilient banks.
+          <span class="highlight">
+            With decades of experience in the business of banking
+          </span>
+        </h2>
+      </div>
+    </section>
+
+    <section class="corporate-profile">
+      <div class="container">
+        <div class="corporate-header">
+          <h2>Corporate Profile</h2>
+          <p>
+            Wema Bank is the pioneer of Africa’s first fully digital bank, ALAT,
+            and one of Nigeria’s most resilient banks. With decades of
+            experience in the business of banking, the Bank has remained
+            innovative in delivering value to its stakeholders. The publicly
+            quoted Nigerian company has successfully built a legacy of trust and
+            resilience that has won the loyalty of its customers. The Bank is
+            constantly introducing products and services tailored to the needs
+            of its customers at every stage of their lives. It is a proud
+            partner to more than one million individuals, families and
+            businesses across Nigeria, helping them achieve their personal and
+            financial goals.
+          </p>
+        </div>
+
+        <div class="corporate-grid">
+          <div class="corporate-card">
+            <img src="assets/images/vision-mej3dThB.png" alt="Vision" />
+
+            <h3>A Vision Set In Stone</h3>
+
+            <p class="intro">
+              When people ask us what has kept us going for so long, our answer
+              is always the same:
+            </p>
+
+            <p>
+              To be the dominant digital platform in Africa delivering seamless
+              financial services. We strive to position ourselves as a leader in
+              Africa’s financial services market through digital innovation.
+            </p>
+          </div>
+
+          <div class="corporate-card">
+            <img src="assets/images/mission_img-Eorv37XD.png" alt="Mission" />
+
+            <h3>A Mission For Every Day</h3>
+
+            <p class="intro">
+              If we were soldiers, this would be the mantra we scream before
+              every battle. It is what we live for:
+            </p>
+
+            <p>Empowering lives through innovation</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="who-we-are"
+      style="
+        background-image: url('assets/images/app-bck.png');
+        background-size: cover;
+        background-position: center;
+      "
+    >
+      <div class="container who-we-are-content">
+        <span class="who-tag">Wema People</span>
+
+        <h2>
+          Wema Bank is the pioneer of Africa’s first fully digital bank, ALAT,
+          and one of Nigeria’s most resilient banks.
+          <span class="highlight">
+            With decades of experience in the business of banking</span
+          >
+        </h2>
+      </div>
+    </section>
+
+    <section class="values-section">
+      <div class="container">
+        <!-- HEADER -->
+        <div class="values-header">
+          <span class="section-tag">Our Values</span>
+          <h2>The Values We Live By:</h2>
+        </div>
+
+        <!-- VALUES GRID -->
+        <div class="values-grid">
+          <div class="value-card">
+            <img src="assets/images/value-passion.svg" alt="Think Passion" />
+            <h3>Think Passion</h3>
+            <p>
+              We think of great and exciting ideas to solve problems that our
+              customers care about. We design solutions that inspire joy.
+            </p>
+          </div>
+
+          <div class="value-card">
+            <img src="assets/images/value-wema.svg" alt="Wema" />
+          </div>
+
+          <div class="value-card">
+            <img
+              src="assets/images/value-progressive.svg"
+              alt="Think Progressive"
+            />
+            <h3>Think Progressive</h3>
+            <p>
+              We use cutting-edge technology, new developments and
+              research-driven ideas to provide accessible solutions.
+            </p>
+          </div>
+
+          <div class="value-card">
+            <img
+              src="assets/images/value-partnership.svg"
+              alt="Think Partnership"
+            />
+            <h3>Think Partnership</h3>
+            <p>
+              We care for and respect one another. We are thoughtful and
+              recognize the differences that exist within each other. We welcome
+              contributions from diverse perspectives and experiences.
+            </p>
+          </div>
+
+          <div class="value-card">
+            <img src="assets/images/value-plenty.svg" alt="Think Plenty" />
+            <h3>Think Plenty</h3>
+            <p>
+              We aim to provide optimum returns to our stakeholders. We provide
+              the best and most rewarding career to our workforce.
+            </p>
+          </div>
+
+          <div class="value-card">
+            <img src="assets/images/value-play.svg" alt="Think Play" />
+            <h3>Think Play</h3>
+            <p>
+              We create a work environment that is conducive and devoid of
+              intimidation. We nurture confidence, creativity and innovation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="see-more-section">
+      <div class="container">
+        <!-- MOBILE DROPDOWN -->
+        <div class="see-more-mobile">
+          <button class="see-more-toggle">
+            See More
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+
+          <ul class="see-more-menu">
+            <li>
+              <a href="#"
+                >Loan Rate Calculators – Mortgage, Car Loan or Any Loan</a
+              >
+            </li>
+            <li><a href="#">Consumer Loans</a></li>
+            <li><a href="#">SME Loans</a></li>
+            <li><a href="#">Trade Services</a></li>
+          </ul>
+        </div>
+
+        <!-- DESKTOP CARDS -->
+        <div class="see-more-grid">
+          <a href="#" class="see-more-card">
+            <img src="assets/images/value-play.svg" alt="" />
+            <span>Loan Rate Calculators – Mortgage, Car Loan or Any Loan</span>
+          </a>
+
+          <a href="#" class="see-more-card">
+            <img src="assets/images/see-consumer.svg" alt="" />
+            <span>Consumer Loans</span>
+          </a>
+
+          <a href="#" class="see-more-card">
+            <img src="assets/images/see-sme.svg" alt="" />
+            <span>SME Loans</span>
+          </a>
+
+          <a href="#" class="see-more-card">
+            <img src="assets/images/value-play.svg" alt="" />
+            <span>Trade Services</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer
+      class="site-footer"
+      style="
+        background-image: url('./assets/images/app-bck.png');
+        background-size: cover;
+        background-position: center;
+      "
+    >
+      <div class="footer-container">
+        <div class="footer-brand">
+          <img
+            src="assets/images/wemalog.svg"
+            alt="Wema Bank"
+            class="footer-logo"
+          />
+
+          <p class="cbtn-text">
+            Licensed by CBN
+            <img src="assets/images/cbn-logo.png" alt="CBN" class="cbn-logo" />
+          </p>
+
+          <div class="footer-socials">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+
+          <p class="get-alat">Get ALAT app on</p>
+
+          <div class="store-buttons">
+            <a href="#"
+              ><img src="assets/images/appstore.png" alt="App Store"
+            /></a>
+            <a href="#"
+              ><img src="assets/images/googleplay.png" alt="Google Play"
+            /></a>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Useful Links</h4>
+            <a href="#">About Us</a>
+            <a href="#">Account ReUp</a>
+            <a href="#">ALAT</a>
+            <a href="#">Contact Us</a>
+            <a href="#">Business Banking</a>
+            <a href="#">Hackaholics</a>
+            <a href="#">Personal Banking</a>
+            <a href="#">Sara</a>
+            <a href="#">Whistle Blower</a>
+          </div>
+
+          <div class="footer-col">
+            <h4>Help & Security</h4>
+            <a href="#">Bank Safely</a>
+            <a href="#">Business Continuity Policy Statement</a>
+            <a href="#">Card Control</a>
+            <a href="#">Features and Services Offered</a>
+            <a href="#">Information Security</a>
+            <a href="#">Secure your card</a>
+            <a href="#">Shop Safely Online</a>
+            <a href="#">Whistleblowing Policy</a>
+          </div>
+
+          <div class="footer-col">
+            <h4>Policies</h4>
+            <a href="#">Anti-bribery and Corruption Policy</a>
+            <a href="#">AML/CFT/CPT Policy</a>
+            <a href="#">Data Protection Policy (NDPA)</a>
+            <a href="#">Fraud Management Policy</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Risk Management Policy</a>
+            <a href="#">Sanctions Policy</a>
+            <a href="#">Service Management Policy</a>
+            <a href="#">Cybercrime Prohibition & Prevention Policy</a>
+          </div>
+
+          <div class="footer-col">
+            <h4>Self Service</h4>
+            <a href="#">Accessibility</a>
+            <a href="#">Agents</a>
+            <a href="#">ATMs</a>
+            <a href="#">Branches</a>
+            <a href="#">BVN Enrollment</a>
+            <a href="#">Help & Support</a>
+          </div>
+
+          <div class="footer-col">
+            <h4>Rates</h4>
+            <a href="#">Annual Audited Financial Statements</a>
+            <a href="#">Governance and Reporting</a>
+            <a href="#">Insider Trading Policy</a>
+            <a href="#">Rating Report</a>
+            <a href="#">Shareholder Information</a>
+          </div>
+
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <p>+234-803-900-3700</p>
+            <p>+234-01-277-7700-9</p>
+            <p>purpleconnect@wemabank.com</p>
+            <p>54 Marina, Lagos Island<br />Lagos State Nigeria</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© Wema Bank. All Rights Reserved.</p>
+      </div>
+
+      <div class="footer-legal">
+        Wema Bank Plc, Licensed by the Central Bank of Nigeria
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const hamburger = document.getElementById("hamburgerBtn");
+        const mobileMenu = document.getElementById("mobileMenu");
+        const closeMenu = document.getElementById("closeMenu");
+
+        if (hamburger && mobileMenu && closeMenu) {
+          hamburger.addEventListener("click", function () {
+            mobileMenu.classList.add("active");
+            hamburger.classList.add("hidden");
+          });
+
+          closeMenu.addEventListener("click", function () {
+            mobileMenu.classList.remove("active");
+            hamburger.classList.remove("hidden");
+          });
+        }
+
+        const slides = document.querySelectorAll(".slide");
+        let currentSlide = 0;
+
+        function showSlide(index) {
+          slides.forEach((slide, i) => {
+            slide.classList.toggle("active", i === index);
+          });
+          currentSlide = index;
+        }
+
+        if (slides.length > 0) {
+          setInterval(() => {
+            const next = (currentSlide + 1) % slides.length;
+            showSlide(next);
+          }, 5000);
+        }
+
+        const quickLinks = document.querySelector(".quick-links-dropdown");
+
+        if (quickLinks) {
+          const toggle = quickLinks.querySelector(".ql-toggle");
+          const menu = quickLinks.querySelector(".ql-menu");
+
+          if (toggle && menu) {
+            toggle.addEventListener("click", function (e) {
+              e.stopPropagation();
+              toggle.classList.toggle("open");
+              menu.classList.toggle("open");
+            });
+
+            document.addEventListener("click", function (e) {
+              if (!quickLinks.contains(e.target)) {
+                toggle.classList.remove("open");
+                menu.classList.remove("open");
+              }
+            });
+          }
+        }
+
+        const productsSlider = document.querySelector(".products-grid");
+
+        if (productsSlider && window.innerWidth <= 768) {
+          let autoScroll;
+          let isInteracting = false;
+
+          function startAutoScroll() {
+            autoScroll = setInterval(() => {
+              if (isInteracting) return;
+
+              const maxScroll =
+                productsSlider.scrollWidth - productsSlider.clientWidth;
+
+              if (productsSlider.scrollLeft >= maxScroll - 5) {
+                productsSlider.scrollTo({ left: 0, behavior: "smooth" });
+              } else {
+                productsSlider.scrollBy({ left: 280, behavior: "smooth" });
+              }
+            }, 3000);
+          }
+
+          function stopAutoScroll() {
+            clearInterval(autoScroll);
+          }
+
+          startAutoScroll();
+
+          productsSlider.addEventListener("touchstart", () => {
+            isInteracting = true;
+            stopAutoScroll();
+          });
+
+          productsSlider.addEventListener("touchend", () => {
+            isInteracting = false;
+            startAutoScroll();
+          });
+        }
+        const investorTrack = document.querySelector(".investor-card-track");
+
+        if (investorTrack && window.innerWidth <= 768) {
+          let autoScroll;
+          let isTouching = false;
+
+          function startScroll() {
+            autoScroll = setInterval(() => {
+              if (isTouching) return;
+
+              const maxScroll =
+                investorTrack.scrollWidth - investorTrack.clientWidth;
+
+              if (investorTrack.scrollLeft >= maxScroll - 5) {
+                investorTrack.scrollTo({ left: 0, behavior: "smooth" });
+              } else {
+                investorTrack.scrollBy({ left: 320, behavior: "smooth" });
+              }
+            }, 3500);
+          }
+
+          function stopScroll() {
+            clearInterval(autoScroll);
+          }
+
+          startScroll();
+
+          investorTrack.addEventListener("touchstart", () => {
+            isTouching = true;
+            stopScroll();
+          });
+
+          investorTrack.addEventListener("touchend", () => {
+            isTouching = false;
+            startScroll();
+          });
+        }
+      });
+      const seeMoreToggle = document.querySelector(".see-more-toggle");
+      const seeMoreMenu = document.querySelector(".see-more-menu");
+
+      if (seeMoreToggle && seeMoreMenu) {
+        seeMoreToggle.addEventListener("click", () => {
+          seeMoreToggle.classList.toggle("open");
+          seeMoreMenu.classList.toggle("open");
+        });
+      }
+    </script>
+  </body>
+</html>
